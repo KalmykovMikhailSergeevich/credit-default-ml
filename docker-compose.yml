@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  ml-api:
+    build: .
+    container_name: ml-api
+    expose:
+      - "5000"
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    ports:
+      - "8080:80"
+    depends_on:
+      - ml-api
